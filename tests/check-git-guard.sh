@@ -36,6 +36,8 @@ cases() {
   expect 2 'git commit --no-verif -m wip'
   expect 2 "git commit -m \"don't\" -n -m \"won't\""
   expect 2 'bash -c "git commit -n -m wip"'
+  expect 2 'pwsh -Command "git push --force origin main"'
+  expect 2 'powershell.exe -command "git commit --no-verify -m wip"'
   expect 2 'nu -c "git push --force origin main"'
   expect 2 'nu --commands "git commit --no-verify -m wip"'
   expect 2 'cmd /c "git push -f origin main"'

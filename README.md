@@ -105,6 +105,31 @@ Claude Code plugins · Playwright
 Several apps in one repo each get their own rules. For anything else, `/project-kit:add-stack` writes rules from the
 framework's official docs.
 
+## How it compares
+
+Different tools solve different layers. Each row below links to the tool's own description.
+
+| Tool | Built around |
+|---|---|
+| [superpowers](https://github.com/obra/superpowers) | A skills library: brainstorming, planning, TDD, systematic debugging, and subagent-driven development with review |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | Engineering skills from Matt Pocock's own setup: TDD in vertical slices, PRDs, issues, triage, git guardrails |
+| [Spec Kit](https://github.com/github/spec-kit) | Spec-driven development: a spec, then a plan, then tasks |
+| **project-kit** | A per-project layer: structure, stack rules, task tracking, and enforced guards |
+
+What project-kit adds to a repository. The guards, session hook, stack rules, and installer are covered by
+`tests/run.sh`:
+
+- **A project layer** written into your repo: CLAUDE.md, a fixed folder for each kind of document, task files,
+  and `STATUS.md`, which the session hook prints at every start.
+- **Rules for 18 stacks** that load only when Claude opens a matching file.
+- **Guards that run as hooks**: secrets in any write, force-pushes, skipped hooks, and destructive commands, also
+  inside `bash -c`, `pwsh -Command`, `nu -c`, and `cmd /c`.
+- **Unattended mode** tied to Claude Code's auto and bypass modes: destructive local commands run, while deploys,
+  publishing, and commands that print secrets are denied.
+- **Three rigor levels** that change which tests, reviews, and docs a task needs.
+
+It is built to run alongside superpowers: kickoff suggests the skills that fit, and nothing requires it.
+
 ## FAQ
 
 **Will it slow me down?** Use `prototype` rigor for demos and spikes: fewer tests and reviews, and the same
