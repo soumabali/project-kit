@@ -31,6 +31,12 @@ inventory_ok() {
     if (!(has("colors", "#123456") && !notColor && has("colors", "#1F4FD8") && has("breakpoints", "768px") && has("breakpoints", "1024px") && has("fontSizes", "16px") && !idAsColor && r.externalResources.some((x) => /no SRI/.test(x.value)))) { console.error(JSON.stringify(r)); process.exit(1); }'
 }
 step "css-inventory.mjs on the fixture theme" inventory_ok
+badge_ok() {
+  local v; v="$(node -p "require('./.claude-plugin/plugin.json').version")"
+  grep -q "badge/release-v$v-blue)](https://github.com/soumabali/project-kit/releases/tag/project-kit--v$v)" README.md \
+    || { echo "    README release badge doesn't match plugin.json version $v"; return 1; }
+}
+step "README release badge matches plugin.json" badge_ok
 
 # macOS runs hooks with its /bin/bash 3.2 unless a newer bash comes first in PATH, so the hook suites run under it
 # too. Elsewhere, point OLD_BASH at a bash 3.2 build to run them.

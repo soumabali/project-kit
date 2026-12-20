@@ -1,8 +1,8 @@
 // Reads a shell command (bash or PowerShell) the way a shell does and returns its simple commands, each as a list
 // of words with quotes removed: quotes (a quoted "-f" is still -f, and a commit message is one word), backslashes,
 // line continuations, chains (; && || | &), subshells, $(...) and `...` (commands of their own), eval and sh -c
-// strings, and heredoc bodies (skipped, since they are data). It guards against mistakes; it is not a sandbox,
-// because a command that builds another command at run time can always hide it.
+// strings (also `nu -c` and `cmd /c`), and heredoc bodies (skipped, since they are data). It guards against
+// mistakes; it is not a sandbox, because a command that builds another command at run time can always hide it.
 
 export function simpleCommands(src) {
   const out = [];
@@ -10,7 +10,8 @@ export function simpleCommands(src) {
   return out;
 }
 
-const SHELLS = /^((ba|z|da|k)?sh|pwsh|powershell)(\.exe)?$/;
+const SHELLS = /^((ba|z|da|k)?sh|pwsh|powershell|nu)(\.exe)?$/;
+const CMD = /^cmd(\.exe)?$/;
 export const isAssign = x => /^[A-Za-z_][A-Za-z0-9_]*=/.test(x);
 export const basename = x => x.toLowerCase().replace(/.*[/\\]/, '');
 
@@ -60,7 +61,13 @@ function push(w, out, depth) {
   const base = basename(w[i]);
   if (base === 'eval') analyze(w.slice(i + 1).join(' '), out, depth + 1);
   else if (SHELLS.test(base)) {
-    for (let k = i + 1; k < w.length - 1; k++) if (/^-(c|command)$/i.test(w[k])) { analyze(w[k + 1], out, depth + 1); break; }
+    for (let k = i + 1; k < w.length - 1; k++) if (/^-(c|command)$|^--commands$/i.test(w[k])) { analyze(w[k + 1], out, depth + 1); break; }
+  }
+  else if (CMD.test(base)) { // cmd /c <command…> and cmd /k: the rest of the line is the command, quoted or not
+    for (let k = i + 1; k < w.length; k++) {
+      const m = /^\/[ck](.*)$/i.exec(w[k]);
+      if (m) { analyze([m[1], ...w.slice(k + 1)].filter(Boolean).join(' '), out, depth + 1); break; }
+    }
   }
 }
 
@@ -183,7 +190,7 @@ function checkGit(w, state) {
   for (; i < nw && isAssign(w[i]); i++) if (skipsHooks(aname(w[i]), aval(w[i]))) hookenv = true;
   if (i >= nw) { if (hookenv) state.exported = true; return ''; }
   const first = basename(w[i]);
-  if (first === 'eval' || SHELLS.test(first)) return ''; // their strings are commands of their own
+  if (first === 'eval' || SHELLS.test(first) || CMD.test(first)) return ''; // their strings are commands of their own
   // The git word, after wrappers such as env, sudo, time, or xargs.
   let j = i;
   for (; j < nw; j++) {

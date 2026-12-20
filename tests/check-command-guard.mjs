@@ -71,6 +71,10 @@ for (const c of ['npm test', 'echo "rm -rf is dangerous"', 'git commit -m "expla
 check(guard('rm -rf dist', { env: { PROJECT_KIT_AUTONOMY: 'auto' } }) === 'allow', 'PROJECT_KIT_AUTONOMY=auto should allow rm -rf');
 check(guard('printenv', { env: { PROJECT_KIT_AUTONOMY: 'auto' } }) === 'deny', 'auto should deny printenv');
 check(guard('rm -rf dist', { mode: 'bypassPermissions' }) === 'allow', 'bypass mode should count as auto');
+check(guard('rm -rf dist', { mode: 'auto' }) === 'allow', "Claude Code's auto mode should count as auto");
+check(guard('printenv', { mode: 'auto' }) === 'deny', 'auto mode should deny printenv');
+check(guard('nu -c "rm -rf dist"') === 'ask' && guard('cmd /c rd /s /q dist') === 'ask', 'guarded should ask for nu -c and cmd /c deletes');
+check(guard('cmd /c "printenv"', { mode: 'bypassPermissions' }) === 'deny', 'auto should deny secret printers inside cmd /c');
 check(guard('terraform apply -auto-approve', { mode: 'bypassPermissions' }) === 'deny', 'bypass mode should deny terraform apply');
 check(guard('rm -rf dist', { mode: 'bypassPermissions', env: { PROJECT_KIT_AUTONOMY: 'guarded' } }) === 'ask', 'PROJECT_KIT_AUTONOMY=guarded should win over bypass mode');
 manifest({ autonomy: 'auto' });
@@ -130,6 +134,8 @@ check(/rigor: prototype · autonomy: guarded/.test(out) && !/Unattended developm
 check(/kit v1\.0\.0 and the plugin is v[\d.]+: suggest \/project-kit:sync/.test(out), 'an older project should get the sync suggestion');
 out = session('bypassPermissions');
 check(/autonomy: auto \(bypass permissions mode\)/.test(out) && /Unattended development/.test(out), `bypass session context: ${out}`);
+out = session('auto');
+check(/autonomy: auto \(Claude Code auto mode\)/.test(out) && /Unattended development/.test(out), `auto mode session context: ${out}`);
 out = session('default', { PROJECT_KIT_AUTONOMY: 'auto' });
 check(/autonomy: auto \(PROJECT_KIT_AUTONOMY\)/.test(out), 'PROJECT_KIT_AUTONOMY should show in the session context');
 
