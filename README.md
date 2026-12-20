@@ -6,7 +6,7 @@
 
 Plan → build test-first → review → ship. It resumes where it stopped, guards your secrets, and can run unattended.
 
-[![Version](https://img.shields.io/badge/version-1.6.0-blue)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/release-v1.7.0-blue)](https://github.com/soumabali/project-kit/releases/tag/project-kit--v1.7.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757)](https://code.claude.com/docs/en/plugins)
 [![Stacks](https://img.shields.io/badge/stacks-18%2B-purple)](#works-with-your-stack)

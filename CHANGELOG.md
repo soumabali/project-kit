@@ -4,6 +4,8 @@ All notable changes to project-kit are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [1.7.0] - 2026-12-20
 ### Security
 - The git and command guards read commands wrapped in `nu -c` / `nu --commands` and `cmd /c` / `cmd /k` the way
   they read `bash -c`, so a force-push, `--no-verify`, or recursive delete no longer slips through a Nushell or
