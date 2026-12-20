@@ -19,6 +19,8 @@ All notable changes to project-kit are documented here. The format follows
   the rest, re-review the fixes once).
 
 ### Changed
+- README rewritten as a short overview with a quick start; the full reference moved to `docs/guide.md`,
+  development notes to CONTRIBUTING.md, and the notes for moving from the earlier single-file kit were dropped.
 - Tasks run one after another by default; parallel worktrees only for tasks on different apps with an agreed
   contract, since parallel writers make conflicting implicit decisions.
 - Companion plugins are optional everywhere, and the kit no longer suggests superpowers
