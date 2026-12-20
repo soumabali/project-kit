@@ -14,7 +14,10 @@ paths:
 ## Source of truth
 - `DESIGN.md` (Google DESIGN.md format) holds every token and visual rule; `06-technical-docs/design/screens.md`
   lists every screen with its states, breakpoints, and reference image. Read both, and the design-quality rule,
-  before building or changing UI. A DESIGN.md marked `UNCHOSEN` is the kit's starter, not a design.
+  before building or changing UI. A DESIGN.md marked `UNCHOSEN` is the kit's starter, not a design: run
+  `/project-kit:design-intake` before building screens.
+- Screens use realistic content (the locale's names, currency, long text, empty and crowded lists), never lorem
+  ipsum or three tidy rows.
 - Use tokens only: no raw hex or rgb, no ad-hoc font sizes, spacing, radii, or shadows in components. If a token is
   missing, propose a DESIGN.md change (it needs approval); never invent a style.
 - After editing DESIGN.md, run `npx @google/design.md lint DESIGN.md` and re-export tokens

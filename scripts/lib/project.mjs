@@ -34,11 +34,13 @@ export const AUTONOMIES = ['guarded', 'auto'];
 export const rigorOf = m => (RIGORS.includes(m && m.rigor) ? m.rigor : 'production');
 
 // The session's autonomy and why: PROJECT_KIT_AUTONOMY for this session, then a session started with
-// --dangerously-skip-permissions (the user chose no prompts), then the project's default.
+// --dangerously-skip-permissions or switched to Claude Code's auto mode (the user chose no prompts), then the
+// project's default.
 export function autonomyOf(manifest, permissionMode, env = process.env) {
   const v = String(env.PROJECT_KIT_AUTONOMY || '').trim().toLowerCase();
   if (AUTONOMIES.includes(v)) return { mode: v, why: 'PROJECT_KIT_AUTONOMY' };
   if (permissionMode === 'bypassPermissions') return { mode: 'auto', why: 'bypass permissions mode' };
+  if (permissionMode === 'auto') return { mode: 'auto', why: 'Claude Code auto mode' };
   const m = manifest && AUTONOMIES.includes(manifest.autonomy) ? manifest.autonomy : 'guarded';
   return { mode: m, why: 'project default' };
 }

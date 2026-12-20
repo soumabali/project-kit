@@ -4,6 +4,29 @@ All notable changes to project-kit are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Security
+- The git and command guards read commands wrapped in `nu -c` / `nu --commands` and `cmd /c` / `cmd /k` the way
+  they read `bash -c`, so a force-push, `--no-verify`, or recursive delete no longer slips through a Nushell or
+  cmd wrapper. `rd /s`, `rmdir /s`, and `del /s` now ask in guarded autonomy.
+
+### Added
+- Claude Code's auto mode (`--permission-mode auto`) counts as `auto` autonomy, like bypass mode, so an auto-mode
+  session no longer stops to ask.
+- CLAUDE.md §4: multi-step plans name a check per step; match the existing style; remove only what your own change
+  left unused; no handling for cases that can't happen (from the Karpathy coding guidelines,
+  multica-ai/andrej-karpathy-skills, MIT).
+- Task skill: a triage step for review findings (check against the acceptance criteria, fix the real ones, record
+  the rest, re-review the fixes once).
+
+### Changed
+- Tasks run one after another by default; parallel worktrees only for tasks on different apps with an agreed
+  contract, since parallel writers make conflicting implicit decisions.
+- Companion plugins are optional everywhere, and the kit no longer suggests superpowers
+  `subagent-driven-development` (role-split implementer and reviewer agents lose context at each handoff).
+- At `prototype` rigor, a Feature's PRD and contract can be sections of the phase file and the clickable prototype
+  is optional.
+- CLAUDE.md §7–§9 are shorter; the design rules they repeated live in the path-scoped `ui-ux` rule, which now also
+  holds the realistic-content rule.
 
 ## [1.6.0] - 2026-11-16
 ### Security

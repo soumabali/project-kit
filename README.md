@@ -185,12 +185,13 @@ macOS, Linux, and Windows, with or without Git Bash.
 In a project-kit project, the command guard hook decides about destructive commands per session, so you can run
 unattended without changing anything the team shares. A session's autonomy is, first match wins:
 `PROJECT_KIT_AUTONOMY=auto|guarded` in the environment that starts Claude Code; `auto` when the session runs with
-`--dangerously-skip-permissions` (or is switched to bypass mode); otherwise the project default from
-`/project-kit:autonomy` (`guarded` unless set). Claude is told the session's mode at the start and again whenever it
+`--dangerously-skip-permissions` (or is switched to bypass mode) or in Claude Code's auto mode; otherwise the
+project default from `/project-kit:autonomy` (`guarded` unless set). Claude is told the session's mode at the start and again whenever it
 changes (for example after switching to bypass mode with Shift+Tab).
 
 ```text
-claude --dangerously-skip-permissions            # auto for this session
+claude --dangerously-skip-permissions            # auto for this session (YOLO)
+claude --permission-mode auto                    # auto, with Claude Code's safety classifier still reviewing commands
 PROJECT_KIT_AUTONOMY=auto claude                  # auto, with your normal permission mode
 $env:PROJECT_KIT_AUTONOMY="auto"; claude          # the same in PowerShell
 ```
@@ -208,6 +209,9 @@ $env:PROJECT_KIT_AUTONOMY="auto"; claude          # the same in PowerShell
 - Up to 1.4.0 the kit put these as ask rules in `.claude/settings.json`, which prompt in every permission mode.
   `/project-kit:sync` takes out the ones it added; ask rules you wrote yourself (there, in
   `.claude/settings.local.json`, or in `~/.claude/settings.json`) keep prompting, and `doctor` lists them.
+- Claude Code's auto mode is the safer way to run unattended: its classifier still reviews each command, and the
+  kit's denies and guards apply on top. Bypass mode skips the classifier, so the kit's hooks are the last check.
+- Commands wrapped in `bash -c`, `pwsh -Command`, `nu -c`, or `cmd /c` are checked like the command inside them.
 - Use `auto` where nothing in reach is production (a development machine, a container, a worktree), ideally with
   Claude Code's sandbox on.
 

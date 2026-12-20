@@ -29,7 +29,9 @@ Active task, Branch, Queue), and log.md in step, and refuses a start on a dirty 
 ## Do
 1. `kit start <id>`: creates or switches to branch `<id>-<slug>` and marks the task `in-progress`. It refuses a
    dirty tree; commit or park first. A dependency still open: start from that task's branch instead of main.
-2. Build loop and Definition of Done (CLAUDE.md §4 and §5) at the project's rigor.
+2. Build loop and Definition of Done (CLAUDE.md §4 and §5) at the project's rigor. Review findings: check each
+   against the task's acceptance criteria and the user's request first; fix the real ones, and record why the
+   rest don't apply in the Result. Re-review only the fixes, once; don't loop on minor findings.
 3. Close: write the Result (checks run, evidence per criterion, decisions), then `kit set <id> in-review` when it
    needs the user's approval (`approval_required: true`), otherwise `kit set <id> done`. Commit
    `<type>(<id>): <summary>`.
@@ -37,6 +39,9 @@ Active task, Branch, Queue), and log.md in step, and refuses a start on a dirty 
 - Parking unfinished work: write the next step in the task's Result, commit `wip(<id>): …`, leave it `in-progress`.
 
 ## Parallel tasks
+Default to one task at a time in the main session: one writer keeps styles, APIs, and edge-case decisions
+consistent, and parallel writers are where multi-agent coding most often fails. Run tasks in parallel only when
+they touch different apps, the phase contract they share is agreed and committed, and neither changes it.
 `kit next --parallel` lists every ready task and warns when two touch the same app. To run them at once, give
 each one its own subagent in its own git worktree (the Agent tool's worktree isolation, or `git worktree add
 .worktrees/<id> -b <id>-<slug>`), with the task file path and this skill's Do steps. Worktrees never edit
